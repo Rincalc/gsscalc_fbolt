@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ВЕРСИЯ СБОРКИ: КП публичная v4 · 31.12.2026 -->
+<!-- ВЕРСИЯ СБОРКИ: КП публичная v5 · 31.12.2026 -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -90,7 +90,7 @@
 </style>
 </head>
 <body>
-<!-- Версия сборки: «КП публичная v4» · 31.12.2026 -->
+<!-- Версия сборки: «КП публичная v5» · 31.12.2026 -->
 <header><h1>Калькулятор ГСС — фундаментные болты</h1>
 </header>
 <main>
@@ -742,7 +742,8 @@ initD(); renderOrder(); $('warn').innerHTML='';
     }
   });
   addEventListener('message',function(e){
-    try{ if(e&&e.data&&e.data.gss==='svc') toggleSvc(); }catch(_){}
+    try{ if(e&&e.data&&e.data.gss==='svc') toggleSvc();
+      if(e&&e.data&&e.data.gss==='svcOff'){ document.body.classList.remove('svcOn'); } }catch(_){}
   });
 
   addEventListener('blur', function(){ held.clear(); fired = false; }); // окно потеряло фокус — сброс
